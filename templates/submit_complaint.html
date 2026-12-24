@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Student Complaint | Hostel Hub{% endblock %}
+{% block content %}
+<div class="login-card complaint-card"><div class="login-logo">HOSTEL <span>HUB</span></div><h2>Student Complaint Form</h2><p class="muted">Enter your register number and explain the issue.</p><form method="post"><label>Register Number</label><input name="register_number" required><label>Complaint Details</label><textarea name="complaint_text" rows="5" required></textarea><button class="btn full">Submit Complaint</button></form><a class="public-link" href="{{ url_for('login') }}">Admin login</a></div>
+{% endblock %}

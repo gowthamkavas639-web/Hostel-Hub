@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Hostel Hub{% endblock %}
+{% block content %}
+<div class="page-heading"><div><h1>Dashboard</h1><p>Welcome back. Here is your hostel overview.</p></div></div>
+<div class="cards">
+    <div class="stat-card"><div class="stat-icon">♙</div><p>Total Students</p><h2>{{ students }}</h2></div>
+    <div class="stat-card"><div class="stat-icon">▣</div><p>Total Rooms</p><h2>{{ rooms }}</h2></div>
+    <div class="stat-card"><div class="stat-icon">✓</div><p>Available Rooms</p><h2>{{ available }}</h2></div>
+    <div class="stat-card"><div class="stat-icon">⌂</div><p>Occupied Rooms</p><h2>{{ occupied }}</h2></div>
+    <div class="stat-card"><div class="stat-icon">☰</div><p>Pending Complaints</p><h2>{{ pending }}</h2></div>
+</div>
+<div class="welcome-panel"><div><h2>Manage your hostel with ease</h2><p>Add students, allocate rooms, track fees and respond to complaints from one place.</p></div><a class="btn" href="{{ url_for('students_page') }}">Manage Students</a></div>
+{% endblock %}

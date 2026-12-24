@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Admin Login | Hostel Hub{% endblock %}
+{% block content %}
+<div class="login-card">
+    <div class="login-logo">HOSTEL <span>HUB</span></div>
+    <p class="muted">Hostel Management System</p>
+    <h2>Admin Login</h2>
+    <form method="post">
+        <label>Username</label><input name="username" required autocomplete="username" placeholder="Enter admin username">
+        <label>Password</label><input type="password" name="password" required autocomplete="current-password" placeholder="Enter password">
+        <button class="btn full" type="submit">Login to Dashboard</button>
+    </form>
+    <a class="public-link" href="{{ url_for('submit_complaint') }}">Submit a student complaint</a>
+</div>
+{% endblock %}

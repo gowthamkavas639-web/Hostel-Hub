@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Edit Student | Hostel Hub{% endblock %}
+{% block content %}
+<div class="page-heading"><div><h1>Edit Student</h1><p>Update the selected student's information.</p></div></div>
+<div class="panel narrow"><form method="post" class="form-grid">
+<div><label>Student Name</label><input name="student_name" value="{{ student.student_name }}" required></div>
+<div><label>Register Number</label><input name="register_number" value="{{ student.register_number }}" required></div>
+<div><label>Department</label><input name="department" value="{{ student.department }}" required></div>
+<div><label>Year</label><select name="year">{% for y in range(1,5) %}<option value="{{ y }}" {% if student.year == y %}selected{% endif %}>{{ y }}</option>{% endfor %}</select></div>
+<div><label>Phone Number</label><input name="phone_number" value="{{ student.phone_number }}" required></div>
+<div class="form-action"><button class="btn">Save Changes</button><a class="btn secondary" href="{{ url_for('students_page') }}">Cancel</a></div>
+</form></div>
+{% endblock %}

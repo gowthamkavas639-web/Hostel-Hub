@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Hostel Hub{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% if session.get('admin_id') %}
+<div class="layout">
+    <aside class="sidebar">
+        <div class="brand">HOSTEL <span>HUB</span></div>
+        <p class="side-label">MAIN MENU</p>
+        <a href="{{ url_for('dashboard') }}">▦ &nbsp; Dashboard</a>
+        <a href="{{ url_for('students_page') }}">♙ &nbsp; Students</a>
+        <a href="{{ url_for('rooms_page') }}">▣ &nbsp; Rooms</a>
+        <a href="{{ url_for('fees_page') }}">₹ &nbsp; Fees</a>
+        <a href="{{ url_for('complaints_page') }}">☰ &nbsp; Complaints</a>
+        <a href="{{ url_for('submit_complaint') }}" target="_blank">＋ &nbsp; Complaint Form</a>
+        <a class="logout" href="{{ url_for('logout') }}">↪ &nbsp; Logout</a>
+    </aside>
+    <main class="main">
+        <header class="topbar"><div><strong>Hostel Management</strong><small>Simple • Smart • Organized</small></div><span class="admin-pill">Admin: {{ session.get('admin_name') }}</span></header>
+        <section class="content">
+{% else %}
+<main class="public-main">
+{% endif %}
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+    {% for category, message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}
+{% endif %}
+{% endwith %}
+{% block content %}{% endblock %}
+{% if session.get('admin_id') %}
+        </section>
+    </main>
+</div>
+{% else %}
+</main>
+{% endif %}
+</body>
+</html>
